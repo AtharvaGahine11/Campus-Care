@@ -1,0 +1,15 @@
+{
+  "name": "campuscare-cypress-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cypress End-to-End automation suite for CampusCare STQA",
+  "scripts": {
+    "cy:run": "cypress run --browser chrome --headless",
+    "cy:open": "cypress open"
+  },
+  "devDependencies": {
+    "@cypress/webpack-preprocessor": "^8.0.0",
+    "cypress": "13.17.0",
+    "webpack": "^5.113.0"
+  }
+}

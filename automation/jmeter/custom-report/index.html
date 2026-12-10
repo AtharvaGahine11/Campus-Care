@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCare · STQA JMeter Performance Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 1. Header -->
+    <header class="report-header">
+      <div>
+        <div class="brand-row">
+          <div class="brand-badge">CC</div>
+          <span class="eyebrow">STQA Performance Testing Laboratory Report</span>
+        </div>
+        <h1>CampusCare — API Performance Report</h1>
+        <p class="subtitle">Student Helpdesk &amp; Complaint Management System · Node.js + Express + MongoDB</p>
+        <div class="header-meta">
+          <span class="pill">Tool: <strong>Apache JMeter 5.6.3</strong></span>
+          <span class="pill">Test Plan: <strong class="mono">CampusCare_Performance_Test.jmx</strong></span>
+          <span class="pill">Generated: <strong id="meta-generated">—</strong></span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          Print / Save as PDF
+        </button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="notice-banner" role="status"></div>
+
+    <!-- 2. Executive Summary -->
+    <section class="section" aria-labelledby="sec-summary">
+      <div class="section-header">
+        <h2 id="sec-summary">2. Executive Summary</h2>
+        <span>Aggregated from JMeter JTL &amp; Statistics Output</span>
+      </div>
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </section>
+
+    <!-- 3. Test Configuration -->
+    <section class="section" aria-labelledby="sec-config">
+      <div class="section-header">
+        <h2 id="sec-config">3. Test Configuration</h2>
+        <span>Local Load Profile &amp; Environment</span>
+      </div>
+      <div class="config-grid" id="config-grid"></div>
+    </section>
+
+    <!-- 4. API-wise Performance -->
+    <section class="section" aria-labelledby="sec-api-table">
+      <div class="section-header">
+        <h2 id="sec-api-table">4. API-wise Performance Breakdown</h2>
+        <span>Actual metrics per endpoint (endpoints not in JTL show Awaiting Execution)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Endpoint</th>
+              <th>Samples</th>
+              <th>Avg (ms)</th>
+              <th>Min (ms)</th>
+              <th>Max (ms)</th>
+              <th>Errors</th>
+              <th>Success %</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="api-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Visual Analytics -->
+    <section class="section" aria-labelledby="sec-charts">
+      <div class="section-header">
+        <h2 id="sec-charts">5. Visual Analytics</h2>
+        <span>Generated strictly from observed JMeter samples</span>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>API-wise Average Response Time (ms)</h3>
+          <div class="chart-box"><canvas id="chart-avg"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>API-wise Error Percentage (%)</h3>
+          <div class="chart-box"><canvas id="chart-err"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Response Time Distribution (Per Sample, ms)</h3>
+          <div class="chart-box"><canvas id="chart-dist"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Throughput Overview (req/s)</h3>
+          <div class="chart-box"><canvas id="chart-throughput"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 & 7. Workflow & Assertions -->
+    <section class="section" aria-labelledby="sec-workflow">
+      <div class="two-col">
+        <div class="card">
+          <div class="section-header">
+            <h2 id="sec-workflow">6. Test Execution Workflow</h2>
+          </div>
+          <ol class="workflow-list">
+            <li><strong>Backend Health Check:</strong> Verify Express server availability on <span class="mono">http://localhost:5001/api/health</span>.</li>
+            <li><strong>Student Authentication:</strong> Send <span class="mono">POST /api/auth/login</span> with student JSON credentials.</li>
+            <li><strong>JWT Token Extraction:</strong> Extract <span class="mono">$.token</span> using JMeter JSON Extractor into <span class="mono">${JWT_TOKEN}</span>.</li>
+            <li><strong>Student Dashboard Access:</strong> Send authenticated <span class="mono">GET /api/dashboard/student</span> with Bearer token.</li>
+            <li><strong>Student Complaints Retrieval:</strong> Send authenticated <span class="mono">GET /api/complaints</span> with Bearer token.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2>7. Assertions &amp; Validation</h2>
+          </div>
+          <ul class="assertion-list">
+            <li><strong>Health API:</strong> Verifies HTTP <span class="mono">200</span> and server health status fields when included in a test run.</li>
+            <li><strong>Login API:</strong> Asserts HTTP <span class="mono">200</span>, <span class="mono">"success":true</span>, and extracts <span class="mono">$.token</span>.</li>
+            <li><strong>Dashboard API:</strong> Asserts HTTP <span class="mono">200</span> and presence of <span class="mono">"stats"</span> JSON payload.</li>
+            <li><strong>Complaints API:</strong> Asserts HTTP <span class="mono">200</span> and presence of <span class="mono">"complaints"</span> array payload.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 & 9. Conclusion & Evidence -->
+    <section class="section" aria-labelledby="sec-conclusion">
+      <div class="two-col">
+        <div class="card">
+          <div class="section-header">
+            <h2 id="sec-conclusion">8. Conclusion</h2>
+          </div>
+          <p id="conclusion-text" class="subtitle" style="line-height: 1.65;"></p>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2>9. Evidence &amp; Artifacts</h2>
+          </div>
+          <ul class="evidence-list" id="evidence-list">
+            <li>Test Plan: <a class="evidence-link mono" href="../CampusCare_Performance_Test.jmx">automation/jmeter/CampusCare_Performance_Test.jmx</a></li>
+            <li>Raw JTL Results: <a class="evidence-link mono" href="../../../reports/jmeter-results.jtl">reports/jmeter-results.jtl</a></li>
+            <li>JMeter HTML Dashboard: <a class="evidence-link mono" href="../../../reports/jmeter-html/index.html">reports/jmeter-html/index.html</a></li>
+            <li>Statistics JSON: <a class="evidence-link mono" href="../../../reports/jmeter-html/statistics.json">reports/jmeter-html/statistics.json</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="./report-data.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

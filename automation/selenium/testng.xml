@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CampusCare STQA Selenium Suite" verbose="1" parallel="false">
+    <test name="Functional UI Tests">
+        <classes>
+            <class name="tests.StudentLoginTest" />
+            <class name="tests.InvalidLoginTest" />
+            <class name="tests.SubmitComplaintTest" />
+            <class name="tests.ComplaintValidationTest" />
+            <class name="tests.AdminStatusUpdateTest" />
+        </classes>
+    </test>
+</suite>
